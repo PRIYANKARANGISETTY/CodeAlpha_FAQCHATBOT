@@ -1,55 +1,68 @@
 import streamlit as st
 import pandas as pd
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-# Page Config
+# PAGE CONFIGURATION
+
 st.set_page_config(
-    page_title="FAQ Chatbot",
+    page_title="AI FAQ Chatbot",
     page_icon="🤖",
     layout="centered"
 )
 
-# Title
-# Custom UI
+# CUSTOM CSS
+
 st.markdown("""
-    <style>
-    .main {
-        background-color: #0E1117;
-    }
+<style>
 
-    .title {
-        text-align: center;
-        font-size: 42px;
-        font-weight: bold;
-        color: white;
-    }
+.main {
+    background-color: #0E1117;
+}
 
-    .subtitle {
-        text-align: center;
-        color: #BBBBBB;
-        margin-bottom: 30px;
-    }
+.title {
+    text-align: center;
+    font-size: 45px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 10px;
+}
 
-    .response-box {
-        background-color: #1E1E1E;
-        padding: 20px;
-        border-radius: 10px;
-        color: white;
-        font-size: 18px;
-        margin-top: 20px;
-    }
+.subtitle {
+    text-align: center;
+    color: #BBBBBB;
+    margin-bottom: 30px;
+}
 
-    .stButton>button {
-        width: 100%;
-        background-color: #4CAF50;
-        color: white;
-        border-radius: 10px;
-        height: 45px;
-        font-size: 18px;
-    }
-    </style>
+.response-box {
+    background-color: #1E1E1E;
+    padding: 20px;
+    border-radius: 12px;
+    color: white;
+    font-size: 20px;
+    margin-top: 20px;
+    border-left: 5px solid #4CAF50;
+}
+
+.stButton > button {
+    width: 100%;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    height: 50px;
+    border: none;
+}
+
+.stButton > button:hover {
+    background-color: #45a049;
+}
+
+</style>
 """, unsafe_allow_html=True)
+
+# TITLE
 
 st.markdown(
     '<div class="title">🤖 AI FAQ Chatbot</div>',
@@ -60,35 +73,58 @@ st.markdown(
     '<div class="subtitle">Ask questions and get intelligent answers instantly</div>',
     unsafe_allow_html=True
 )
+# LOAD FAQ DATA
 
-# Load FAQ Data
 data = pd.read_csv("faq.csv")
 
-questions = data['question']
-answers = data['answer']
+questions = data["question"]
+answers = data["answer"]
 
-# Convert text into vectors
+# NLP VECTORIZATION
+
+
 vectorizer = TfidfVectorizer()
 
 X = vectorizer.fit_transform(questions)
 
-# User Input
+
+# USER INPUT
+
 user_question = st.text_input("Ask Your Question")
 
-# Chatbot Logic
-if user_question:
 
-    user_vec = vectorizer.transform([user_question])
+# ASK BUTTON
 
-    similarity = cosine_similarity(user_vec, X)
+if st.button("Ask Question"):
 
-    index = similarity.argmax()
+    if user_question.strip() == "":
+        st.warning("Please enter a question")
 
-    answer = answers[index]
+    else:
 
-    st.success("Bot Response ✅")
+        try:
 
-st.markdown(
-    f'<div class="response-box">{answer}</div>',
-    unsafe_allow_html=True
-)
+            # Convert user question into vector
+            user_vec = vectorizer.transform([user_question])
+
+            # Calculate similarity
+            similarity = cosine_similarity(user_vec, X)
+
+            # Find best matching FAQ
+            index = similarity.argmax()
+
+            # Get answer
+            best_answer = answers[index]
+
+            # Show Answer
+            st.success("Answer Found ✅")
+
+            st.markdown(
+                f'<div class="response-box">{best_answer}</div>',
+                unsafe_allow_html=True
+            )
+
+        except Exception as e:
+
+            st.error("Something went wrong ❌")
+            st.write(e)

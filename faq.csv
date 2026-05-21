@@ -1,7 +1,11 @@
 question,answer
 What is AI?,AI stands for Artificial Intelligence.
 What is Python?,Python is a programming language.
-How to contact support?,You can email support@example.com.
 What is machine learning?,Machine learning is a branch of AI.
-What is Streamlit?,Streamlit is a Python framework for web apps.
-What is NLP?,NLP means Natural Language Processing.
+Who developed Python?,Python was developed by Guido van Rossum.
+What is Streamlit?,Streamlit is a Python framework for web applications.
+How to contact support?,You can contact support through email.
+What is NLP?,NLP stands for Natural Language Processing.
+What is OpenCV?,OpenCV is a computer vision library.
+What is GitHub?,GitHub is a code hosting platform.
+What is Deep Learning?,Deep Learning is a subset of machine learning.
