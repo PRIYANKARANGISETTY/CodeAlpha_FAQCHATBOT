@@ -21,5 +21,9 @@ streamlit run app.py
 ```
 ##demo video
 
-https://github.com/user-attachments/assets/777a5ed9-39da-41f6-ba01-9c8973d6fb45
+
+
+https://github.com/user-attachments/assets/c2dae020-cdf4-4280-9e46-ffeb2cfd047b
+
+
 
